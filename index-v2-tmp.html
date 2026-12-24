@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07050A">
+<meta name="robots" content="noindex,nofollow">
+<title>إليكِ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307050A'/%3E%3Cpath d='M16 24s-7-4.4-7-9.2A4 4 0 0 1 16 12a4 4 0 0 1 7 2.8C23 19.6 16 24 16 24z' fill='%23F0D391'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#07050A; --ink-2:#0C0812; --wine:#3A0F1B;
+  --gold:#C79A3E; --gold-lit:#F0D391; --gold-pale:#FFF3D2;
+  --verse:#F6E8CB; --verse-dim:#B79B6E;
+  --verse-font:'Scheherazade New','Noto Naskh Arabic',serif;
+  --ruqaa:'Aref Ruqaa','Scheherazade New',serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--ink);color:var(--verse);
+  font-family:var(--verse-font);overflow:hidden;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+#stage{position:fixed;inset:0;overflow:hidden;cursor:pointer}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* atmosphere over the canvas */
+#veil{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 62% at 50% 108%, rgba(198,138,58,.10) 0%, rgba(198,138,58,0) 62%),
+    radial-gradient(100% 55% at 50% -8%, rgba(40,12,22,.42) 0%, rgba(7,5,10,0) 58%),
+    radial-gradient(120% 90% at 50% 50%, rgba(0,0,0,0) 34%, rgba(0,0,0,.72) 100%);
+}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+#scrim{position:absolute;left:0;right:0;bottom:0;height:56vh;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 100%, rgba(4,3,6,.86) 0%, rgba(4,3,6,.62) 42%, rgba(4,3,6,0) 100%)}
+
+/* the poem */
+#poem{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 4vh);
+  height:44vh;display:flex;flex-direction:column;justify-content:center;
+  padding:0 16px;overflow:hidden;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to top, #000 62%, rgba(0,0,0,.35) 88%, transparent 100%);
+          mask-image:linear-gradient(to top, #000 62%, rgba(0,0,0,.35) 88%, transparent 100%);
+}
+.bayt{margin:0 0 10px;text-align:center}
+.sh{display:block;white-space:nowrap;font-size:clamp(19px,5.9vw,25px);line-height:1.95;
+  color:var(--verse);text-shadow:0 0 18px rgba(240,211,145,.18),0 1px 2px rgba(0,0,0,.6)}
+.attr{margin:6px 0 2px;text-align:center;font-size:12.5px;color:rgba(183,155,110,.85);line-height:1.6}
+.attr b{font-weight:700;color:rgba(240,211,145,.92)}
+.attr span{opacity:.8}
+
+/* finale */
+#finale{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 6vh);
+  text-align:center;pointer-events:none}
+#loveWord{font-family:var(--ruqaa);font-size:clamp(40px,12.5vw,58px);line-height:1.6;margin:0;
+  color:var(--gold-pale);opacity:0;
+  text-shadow:0 0 26px rgba(240,211,145,.55),0 0 70px rgba(240,211,145,.22)}
+#sig{margin:10px 0 0;font-size:15px;color:rgba(240,211,145,.72);opacity:0}
+#sig b{font-family:var(--ruqaa);font-weight:400;font-size:19px;color:rgba(255,243,210,.9)}
+
+/* first-touch affordance: a slow breathing ring, no words */
+
+/* fallback + reduced motion */
+body.static #gl{display:none}
+body.static{background:radial-gradient(120% 70% at 50% 8%, #22101A 0%, #0B070D 55%, #07050A 100%)}
+body.static #poem{position:relative;height:auto;bottom:auto;margin-top:38vh;padding:0 16px;
+  -webkit-mask-image:none;mask-image:none}
+body.static #stage{position:relative;inset:auto;height:100%;overflow:auto;cursor:default}
+body.static #finale{position:relative;top:auto;margin-top:26px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl"></canvas>
+  <div id="veil"></div>
+  <div id="grain"></div>
+  <div id="finale">
+    <p id="loveWord">بحبك</p>
+    <p id="sig">— <b>مالك</b></p>
+  </div>
+  <div id="scrim"></div>
+  <div id="poem" aria-live="polite"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
